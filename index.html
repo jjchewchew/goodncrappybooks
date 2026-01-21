@@ -1,9 +1,9 @@
-TYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Book Club Tracker</title>
+    <title>Good n' Crappy Books</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,8 @@ TYPE html>
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=2000') no-repeat center center fixed;
+            background-size: cover;
             min-height: 100vh;
             padding: 20px;
             line-height: 1.6;
@@ -287,8 +288,8 @@ TYPE html>
 <body>
     <div class="container">
         <header>
-            <h1>📚 Our Book Club Tracker</h1>
-            <p class="subtitle">Share your reading journey with friends</p>
+            <h1>📚 Good n' Crappy Books</h1>
+            <p class="subtitle">Very Honest Book Reviews for Friends Only</p>
         </header>
 
         <div class="instructions">
@@ -312,6 +313,11 @@ TYPE html>
                 </div>
 
                 <div class="form-group">
+                    <label for="reviewerName">Your First Name *</label>
+                    <input type="text" id="reviewerName" required placeholder="Enter your first name">
+                </div>
+
+                <div class="form-group">
                     <label>Rating *</label>
                     <div class="star-rating" id="starRating">
                         <span class="star" data-rating="1">★</span>
@@ -329,7 +335,7 @@ TYPE html>
                 </div>
 
                 <div class="form-group">
-                    <label for="bookNotes">Personal Notes or Quotes (Optional)</label>
+                    <label for="bookNotes">Notes (Optional)</label>
                     <textarea id="bookNotes" placeholder="Add favorite quotes, memorable moments, or detailed thoughts..."></textarea>
                 </div>
 
@@ -354,6 +360,7 @@ TYPE html>
                 id: 1,
                 title: "The Midnight Library",
                 author: "Matt Haig",
+                reviewerName: "Sarah",
                 rating: 5,
                 summary: "A beautiful exploration of life's infinite possibilities. Nora Seed finds herself in a library between life and death, where each book represents a different version of her life. Deeply moving and thought-provoking.",
                 notes: "\"Between life and death there is a library, and within that library, the shelves go on forever.\" This quote stayed with me long after finishing. The message about accepting your life and finding meaning resonated deeply.",
@@ -363,6 +370,7 @@ TYPE html>
                 id: 2,
                 title: "Atomic Habits",
                 author: "James Clear",
+                reviewerName: "Mike",
                 rating: 4,
                 summary: "Practical guide to building good habits and breaking bad ones. Clear explains how tiny changes lead to remarkable results through the compound effect of small improvements.",
                 notes: "The 1% better every day philosophy is powerful. Started implementing the habit stacking technique - works great for building new routines!",
@@ -372,6 +380,7 @@ TYPE html>
                 id: 3,
                 title: "Project Hail Mary",
                 author: "Andy Weir",
+                reviewerName: "Alex",
                 rating: 5,
                 summary: "A science teacher wakes up alone on a spaceship with no memory of how he got there. A thrilling space adventure with heart, humor, and brilliant problem-solving. Even better than The Martian!",
                 notes: "The friendship that develops in this story is one of the most touching I've read in sci-fi. The science is fascinating but accessible.",
@@ -428,6 +437,7 @@ TYPE html>
                 id: Date.now(),
                 title: document.getElementById('bookTitle').value,
                 author: document.getElementById('bookAuthor').value,
+                reviewerName: document.getElementById('reviewerName').value,
                 rating: selectedRating,
                 summary: document.getElementById('bookSummary').value,
                 notes: document.getElementById('bookNotes').value,
@@ -472,7 +482,7 @@ TYPE html>
                     <div class="book-author">by ${escapeHtml(book.author)}</div>
                     <div class="book-rating">${'★'.repeat(book.rating)}${'☆'.repeat(5 - book.rating)}</div>
                     <div class="book-summary">${escapeHtml(book.summary)}</div>
-                    ${book.notes ? `<div class="book-notes"><strong>Notes:</strong> ${escapeHtml(book.notes)}</div>` : ''}
+                    ${book.notes ? `<div class="book-notes"><strong>${escapeHtml(book.reviewerName)}'s Notes:</strong> ${escapeHtml(book.notes)}</div>` : ''}
                     ${book.link ? `<a href="${escapeHtml(book.link)}" class="book-link" target="_blank" rel="noopener">🔗 Where to find it →</a>` : ''}
                 </div>
             `).join('');
