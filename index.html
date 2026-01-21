@@ -1,0 +1,500 @@
+TYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Book Club Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .add-book-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .add-book-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            font-size: 2em;
+            cursor: pointer;
+        }
+
+        .star {
+            color: #ddd;
+            transition: color 0.2s;
+        }
+
+        .star.active, .star:hover {
+            color: #ffc107;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .book-title {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .book-author {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .book-rating {
+            color: #ffc107;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .book-summary {
+            color: #444;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .book-notes {
+            color: #555;
+            font-size: 0.95em;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .book-notes strong {
+            color: #667eea;
+        }
+
+        .book-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+
+        .book-link:hover {
+            color: #764ba2;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .delete-btn:hover {
+            background: #ff3838;
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            background: white;
+            padding: 60px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .instructions p {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .instructions code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Our Book Club Tracker</h1>
+            <p class="subtitle">Share your reading journey with friends</p>
+        </header>
+
+        <div class="instructions">
+            <h3>📝 How to Edit & Share</h3>
+            <p><strong>To edit this page:</strong> Right-click anywhere → "View Page Source" or "Inspect" → Edit the HTML directly, or open this file in any text editor.</p>
+            <p><strong>To share:</strong> Upload this HTML file to Google Drive, Dropbox, or any web hosting service. Friends can download and open it in their browser!</p>
+            <p><strong>Pro tip:</strong> Use a service like GitHub Pages, Netlify, or Vercel for free hosting - then everyone can access the same live URL!</p>
+        </div>
+
+        <div class="add-book-section">
+            <h2>➕ Add a New Book</h2>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label for="bookTitle">Book Title *</label>
+                    <input type="text" id="bookTitle" required placeholder="Enter book title">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookAuthor">Author *</label>
+                    <input type="text" id="bookAuthor" required placeholder="Enter author name">
+                </div>
+
+                <div class="form-group">
+                    <label>Rating *</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <input type="hidden" id="bookRating" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookSummary">Summary *</label>
+                    <textarea id="bookSummary" required placeholder="Write a brief summary or your thoughts..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookNotes">Personal Notes or Quotes (Optional)</label>
+                    <textarea id="bookNotes" placeholder="Add favorite quotes, memorable moments, or detailed thoughts..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookLink">Where to Find It (Optional)</label>
+                    <input type="url" id="bookLink" placeholder="https://amazon.com/book-link or library link">
+                </div>
+
+                <button type="submit">Add Book</button>
+            </form>
+        </div>
+
+        <div id="booksContainer" class="books-grid">
+            <!-- Sample books will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Sample books data
+        let books = [
+            {
+                id: 1,
+                title: "The Midnight Library",
+                author: "Matt Haig",
+                rating: 5,
+                summary: "A beautiful exploration of life's infinite possibilities. Nora Seed finds herself in a library between life and death, where each book represents a different version of her life. Deeply moving and thought-provoking.",
+                notes: "\"Between life and death there is a library, and within that library, the shelves go on forever.\" This quote stayed with me long after finishing. The message about accepting your life and finding meaning resonated deeply.",
+                link: "https://www.amazon.com/Midnight-Library-Matt-Haig/dp/0525559477"
+            },
+            {
+                id: 2,
+                title: "Atomic Habits",
+                author: "James Clear",
+                rating: 4,
+                summary: "Practical guide to building good habits and breaking bad ones. Clear explains how tiny changes lead to remarkable results through the compound effect of small improvements.",
+                notes: "The 1% better every day philosophy is powerful. Started implementing the habit stacking technique - works great for building new routines!",
+                link: "https://jamesclear.com/atomic-habits"
+            },
+            {
+                id: 3,
+                title: "Project Hail Mary",
+                author: "Andy Weir",
+                rating: 5,
+                summary: "A science teacher wakes up alone on a spaceship with no memory of how he got there. A thrilling space adventure with heart, humor, and brilliant problem-solving. Even better than The Martian!",
+                notes: "The friendship that develops in this story is one of the most touching I've read in sci-fi. The science is fascinating but accessible.",
+                link: ""
+            }
+        ];
+
+        // Star rating functionality
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('bookRating');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                ratingInput.value = selectedRating;
+                updateStars();
+            });
+
+            star.addEventListener('mouseenter', function() {
+                const hoverRating = parseInt(this.dataset.rating);
+                stars.forEach((s, index) => {
+                    if (index < hoverRating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseleave', updateStars);
+
+        function updateStars() {
+            stars.forEach((star, index) => {
+                if (index < selectedRating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Form submission
+        document.getElementById('addBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (selectedRating === 0) {
+                alert('Please select a rating!');
+                return;
+            }
+
+            const newBook = {
+                id: Date.now(),
+                title: document.getElementById('bookTitle').value,
+                author: document.getElementById('bookAuthor').value,
+                rating: selectedRating,
+                summary: document.getElementById('bookSummary').value,
+                notes: document.getElementById('bookNotes').value,
+                link: document.getElementById('bookLink').value
+            };
+
+            books.push(newBook);
+            renderBooks();
+
+            // Reset form
+            this.reset();
+            selectedRating = 0;
+            updateStars();
+
+            // Scroll to the new book
+            setTimeout(() => {
+                document.querySelector(`[data-book-id="${newBook.id}"]`).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 100);
+        });
+
+        // Render books
+        function renderBooks() {
+            const container = document.getElementById('booksContainer');
+
+            if (books.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📖 No books yet!</h3>
+                        <p>Start adding books you've read to share with your friends.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = books.map(book => `
+                <div class="book-card" data-book-id="${book.id}">
+                    <button class="delete-btn" onclick="deleteBook(${book.id})" title="Delete book">×</button>
+                    <div class="book-title">${escapeHtml(book.title)}</div>
+                    <div class="book-author">by ${escapeHtml(book.author)}</div>
+                    <div class="book-rating">${'★'.repeat(book.rating)}${'☆'.repeat(5 - book.rating)}</div>
+                    <div class="book-summary">${escapeHtml(book.summary)}</div>
+                    ${book.notes ? `<div class="book-notes"><strong>Notes:</strong> ${escapeHtml(book.notes)}</div>` : ''}
+                    ${book.link ? `<a href="${escapeHtml(book.link)}" class="book-link" target="_blank" rel="noopener">🔗 Where to find it →</a>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Delete book
+        function deleteBook(id) {
+            if (confirm('Are you sure you want to delete this book?')) {
+                books = books.filter(book => book.id !== id);
+                renderBooks();
+            }
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initial render
+        renderBooks();
+    </script>
+</body>
+</html>
